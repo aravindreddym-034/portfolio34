@@ -13,38 +13,32 @@ interface ProjectsListClientProps {
 
 export default function ProjectsListClient({ projects }: ProjectsListClientProps) {
   return (
-    <div className="min-h-screen transition-colors duration-300 relative" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
+    <div className="min-h-screen bg-[var(--background)] text-[var(--ink-primary)] transition-colors duration-300 relative" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
       <OnekoCat />
-      <div className="relative mx-auto max-w-4xl">
+      <div className="relative mx-auto max-w-4xl min-h-screen">
         <DiagonalPattern side="left" topOffset="0" />
         <DiagonalPattern side="right" topOffset="0" />
         
         <div className="mx-auto sm:w-[calc(100%-120px)] w-full max-w-4xl sm:px-0">
-          <div className="prose dark:prose-invert max-w-none">
-            <div className="text-base">
-              <FadeIn delay={0.1} duration={0.5}>
-                <div className="sm:px-12 py-2">
-                  <div className="px-4 mb-4 sm:mb-6 pt-4 sm:pt-6">
-                    <div className="mb-4 sm:mb-6">
-                      <PageNavigation />
-                    </div>
-                    <h1 className="text-2xl sm:text-3xl font-[family-name:var(--font-instrument-serif)] italic font-medium mb-4 text-neutral-900 dark:text-neutral-100 tracking-tight">
-                      proof of work
-                    </h1>
-                    <p className="text-lg text-neutral-500 dark:text-neutral-400 tracking-wide">
-                      A showcase of my work and side projects.
-                    </p>
-                  </div>
+          <div className="text-base">
+            <FadeIn delay={0.05} duration={0.35}>
+              <div className="sm:px-8 px-4 pt-6 sm:pt-8 pb-2">
+                <div className="mb-6">
+                  <PageNavigation />
                 </div>
-              </FadeIn>
-              
-              <div className="sm:px-12 py-2">
-                <div className="px-4">
-                  <MasonryGrid projects={projects} />
-                </div>
+                <h1 className="text-3xl sm:text-4xl font-[family-name:var(--font-instrument-serif)] italic font-normal mb-2 text-[var(--ink-primary)] tracking-[-0.01em]">
+                  Projects
+                </h1>
+                <p className="text-[15px] sm:text-base text-[var(--ink-secondary)] max-w-[65ch]">
+                  End-to-end data analytics, SQL modeling, and Power BI case studies.
+                </p>
               </div>
-              <div className="pb-24 sm:pb-28" />
+            </FadeIn>
+            
+            <div className="sm:px-8 px-4 py-4">
+              <MasonryGrid projects={projects} />
             </div>
+            <div className="pb-20 sm:pb-24" />
           </div>
         </div>
       </div>

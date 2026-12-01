@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T06:10:00Z",
+  "title": "Design System: Aravind Reddy M Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ink-primary": {
+        "role": "primary",
+        "displayName": "Obsidian Ink",
+        "canonical": "#09090b",
+        "tonalRamp": ["#09090b", "#18181b", "#27272a", "#3f3f46", "#52525b", "#a1a1aa", "#e4e4e7", "#fafafa"]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Paper Canvas",
+        "canonical": "#fafafa",
+        "tonalRamp": ["#27272a", "#52525b", "#71717a", "#a1a1aa", "#d4d4d8", "#e4e4e7", "#f4f4f5", "#fafafa"]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Obsidian Surface",
+        "canonical": "#111113",
+        "tonalRamp": ["#09090b", "#111113", "#18181b", "#27272a", "#3f3f46", "#52525b", "#a1a1aa", "#fafafa"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero name and subpage headings in Instrument Serif italic." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings in Instrument Serif regular." },
+      "title": { "displayName": "Title", "purpose": "Card titles and list item headings in Hanken Grotesk medium." },
+      "body": { "displayName": "Body", "purpose": "Bio, case study descriptions, and long-form notes (max 65ch)." },
+      "label": { "displayName": "Label", "purpose": "Dates, tags, counts, and pill button labels with tabular numerals." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-reveal", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Subtle modal and section transitions." },
+      { "name": "theme-view-transition", "value": "cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Circular clip-mask reveal on light/dark theme toggle." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Resume CTA in the profile header.",
+      "html": "<a class=\"ds-btn-primary\" href=\"/resume.pdf\">Resume</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 8px 14px; border-radius: 9999px; background: var(--ink-primary, #09090b); color: var(--background, #fafafa); font-size: 13px; font-weight: 500; text-decoration: none; transition: opacity 0.2s ease; } .ds-btn-primary:hover { opacity: 0.85; } .ds-btn-primary:focus-visible { outline: 2px solid var(--ink-primary, #09090b); outline-offset: 2px; }"
+    },
+    {
+      "name": "Social Pill Button",
+      "kind": "button",
+      "refersTo": "button-pill",
+      "description": "Flat monochrome platform link used in the header and footer.",
+      "html": "<a class=\"ds-btn-pill\" href=\"#\">GitHub</a>",
+      "css": ".ds-btn-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 9999px; background: var(--surface-subtle, #f4f4f5); color: var(--ink-primary, #09090b); border: 1px solid var(--border-hairline, #e4e4e7); font-size: 13px; font-weight: 500; text-decoration: none; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-btn-pill:hover { background: var(--surface-hover, #e4e4e7); border-color: var(--border-strong, #d4d4d8); }"
+    },
+    {
+      "name": "Flat Surface Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Hairline-bordered flat container for project cards, education items, and about panel.",
+      "html": "<div class=\"ds-card\"><h3>Brazilian E-Commerce Analytics (Olist)</h3><p>End-to-end SQL, Python, and Power BI pipeline analyzing ~100K orders.</p></div>",
+      "css": ".ds-card { background: var(--surface, #ffffff); color: var(--ink-primary, #09090b); border: 1px solid var(--border-hairline, #e4e4e7); border-radius: 12px; padding: 20px; transition: border-color 0.2s ease; } .ds-card:hover { border-color: var(--border-strong, #d4d4d8); } .ds-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 500; } .ds-card p { margin: 0; font-size: 14px; color: var(--ink-secondary, #3f3f46); line-height: 1.5; }"
+    },
+    {
+      "name": "Stack Tag Chip",
+      "kind": "chip",
+      "description": "Monochrome pill tag for project technologies.",
+      "html": "<span class=\"ds-chip\">Power BI</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; background: var(--surface-subtle, #f4f4f5); color: var(--ink-secondary, #3f3f46); border: 1px solid var(--border-hairline, #e4e4e7); font-size: 12px; font-weight: 500; }"
+    },
+    {
+      "name": "Capsule Navigation",
+      "kind": "nav",
+      "description": "Top capsule bar on subpages with Home, Back, and Theme toggle.",
+      "html": "<nav class=\"ds-nav\"><a href=\"/\">Home</a><a href=\"/projects\">Projects</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; height: 32px; border-radius: 9999px; background: var(--surface-subtle, #f4f4f5); border: 1px solid var(--border-hairline, #e4e4e7); } .ds-nav a { color: var(--ink-primary, #09090b); font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 9999px; text-decoration: none; } .ds-nav a:hover { background: var(--surface-hover, #e4e4e7); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Editorial Ledger",
+    "overview": "This portfolio pairs the discipline of an analytical ledger with quiet editorial restraint. Every surface sits flat on a crisp paper canvas in light mode or rich obsidian black in dark mode, separated solely by 1px hairline borders and deliberate tonal shifts rather than drop shadows or decorative gradients.\n\nRecruiter-essential proof—role, location, Resume PDF, project case studies, and direct contact—leads immediately while keeping the reading column calm, scannable, and free of visual noise.",
+    "keyCharacteristics": [
+      "Rich obsidian black (#09090b) and crisp paper white (#fafafa) polarity with high-contrast charcoal and zinc text steps.",
+      "Zero drop shadows or colored glows; depth comes exclusively from surface stepping and 1px hairline borders.",
+      "Classic editorial pairing of Instrument Serif (display & section headings) with Hanken Grotesk (UI, titles, and body copy).",
+      "Strict single-column architectural spine framed by 60px diagonal hairline rails on larger viewports."
+    ],
+    "rules": [
+      {
+        "name": "The Rich Contrast Rule",
+        "body": "Never drop secondary or heading text below --ink-muted (#52525b light / #a1a1aa dark). Subdued low-opacity grays (opacity-20, opacity-40) are banned so every label remains legible.",
+        "section": "colors"
+      },
+      {
+        "name": "The Structural Monochrome Rule",
+        "body": "Keep UI chrome, buttons, and surfaces within the rich black-and-white tonal ramp; reserve color strictly for authentic brand icons/logos, the Spotify mark, and GitHub contribution activity cells.",
+        "section": "colors"
+      },
+      {
+        "name": "The Real-Weight Rule",
+        "body": "Always load actual weights (400-700) for Hanken Grotesk rather than relying on faux browser bolding, and reserve Instrument Serif strictly for 400 regular/italic headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Kicker Rule",
+        "body": "Section headings stand on their own without eyebrow labels above them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Cards, buttons, and modals carry no drop shadows or backdrop glows; state changes shift border contrast, fill tone, or opacity cleanly.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use CSS custom properties (var(--surface), var(--ink-primary), var(--ink-secondary), var(--ink-muted), var(--border-hairline)) for every color assignment.",
+      "Do enforce equal-height grid alignment (items-stretch and h-full) across multi-column project cards.",
+      "Do keep tabular-nums on all dates, visitor counters, star counts, and audio timestamps."
+    ],
+    "donts": [
+      "Don't introduce colored drop shadows, glowing badges, or gradient pills.",
+      "Don't use low-opacity text (opacity-20 or opacity-40) that drops below 4.5:1 contrast.",
+      "Don't add eyebrow kickers above section headings or nested shadows inside bordered cards."
+    ]
+  }
+}

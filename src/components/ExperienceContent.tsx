@@ -5,36 +5,10 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ChevronDown } from 'lucide-react'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
-
-interface ExperienceItem {
-  company: string;
-  position: string;
-  duration: string;
-  description: string;
-  achievements?: string[];
-  href?: string;
-  logoUrl?: string;
-}
+import { CREDENTIALS } from '@/data/profile'
 
 export default function ExperienceContent() {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({})
-
-  const experiences: ExperienceItem[] = [
-    {
-      company: "A4F",
-      position: "AI Model Manager & Project Lead",
-      duration: "September 2025 – December 2025",
-      description: "Managing cutting-edge AI models including OpenAI GPT-5 and Claude Opus 4.5. Overseeing project management, community engagement, and full website development and maintenance.",
-      achievements: [
-        "Providing and managing access to latest AI models including OpenAI GPT-5, Claude Opus 4.5, and other frontier models.",
-        "Leading project management initiatives and coordinating development efforts across the platform.",
-        "Managing and growing the A4F community, ensuring active engagement and user support.",
-        "Developing and maintaining the full A4F website, implementing new features and optimizations.",
-      ],
-      href: "https://a4f.co",
-      logoUrl: "/a4f.png",
-    },
-  ]
 
   const toggleExpanded = (company: string) => {
     setExpanded(prev => ({
@@ -44,37 +18,40 @@ export default function ExperienceContent() {
   }
 
   return (
-    <div className="space-y-4 dark:text-white/70 text-black/70 pb-4">
-      {experiences.map((exp) => {
+    <div className="space-y-3">
+      {CREDENTIALS.map((exp) => {
         const isExpanded = expanded[exp.company]
 
         return (
-          <div key={exp.company} className="rounded-lg p-4 sm:p-5">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
-              <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center overflow-hidden shrink-0">
+          <div
+            key={exp.company}
+            className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] hover:border-[var(--border-strong)] p-4 sm:p-5 transition-colors"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
+              <div className="flex items-start gap-3 sm:gap-4 flex-1 min-w-0">
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[var(--surface-subtle)] border border-[var(--border-hairline)] flex items-center justify-center overflow-hidden shrink-0 mt-0.5">
                   {exp.logoUrl ? (
                     <Image
                       src={exp.logoUrl}
                       alt={exp.company}
-                      width={48}
-                      height={48}
+                      width={44}
+                      height={44}
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <span className="text-sm sm:text-lg font-medium dark:text-white text-black">
+                    <span className="text-sm sm:text-base font-medium text-[var(--ink-primary)]">
                       {exp.company.charAt(0)}
                     </span>
                   )}
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-medium dark:text-white text-black text-sm sm:text-lg">
+                  <h3 className="font-medium text-[var(--ink-primary)] text-sm sm:text-base leading-snug">
                     {exp.href ? (
                       <Link
                         href={exp.href}
                         target="_blank"
-                        className="hover:text-[#006FEE] transition-colors"
+                        className="hover:underline underline-offset-4 transition-colors"
                       >
                         {exp.company}
                       </Link>
@@ -82,30 +59,28 @@ export default function ExperienceContent() {
                       exp.company
                     )}
                   </h3>
-                  <p className="text-[10px] sm:text-sm opacity-70">
+                  <p className="text-xs sm:text-[13px] text-[var(--ink-secondary)] mt-1 leading-snug">
                     {exp.position}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="pl-13 sm:pl-0 sm:text-right shrink-0">
-                  <p className="text-[10px] sm:text-sm opacity-50">
-                    {exp.duration}
-                  </p>
-                </div>
+              <div className="flex items-center justify-between sm:justify-end gap-3 pl-13 sm:pl-0 shrink-0">
+                <p className="text-xs sm:text-[13px] text-[var(--ink-muted)] tabular-nums sm:text-right whitespace-nowrap">
+                  {exp.duration}
+                </p>
 
                 {exp.achievements && exp.achievements.length > 0 && (
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button
                         onClick={() => toggleExpanded(exp.company)}
-                        className="shrink-0 p-1.5 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                        className="shrink-0 p-1.5 rounded-lg border border-transparent hover:border-[var(--border-hairline)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
                         aria-expanded={isExpanded}
                         aria-label={isExpanded ? 'Collapse details' : 'Expand details'}
                       >
                         <ChevronDown
-                          className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
+                          className={`w-4 h-4 text-[var(--ink-muted)] transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`}
                         />
                       </button>
                     </TooltipTrigger>
@@ -122,11 +97,11 @@ export default function ExperienceContent() {
                 className={`overflow-hidden transition-all duration-300 ease-in-out ${isExpanded ? 'max-h-[1000px] opacity-100 mt-4' : 'max-h-0 opacity-0'
                   }`}
               >
-                <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800">
-                  <ul className="space-y-2.5 text-xs sm:text-sm opacity-80">
+                <div className="pt-4 border-t border-[var(--border-hairline)]">
+                  <ul className="space-y-2 text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
                     {exp.achievements.map((achievement, idx) => (
                       <li key={idx} className="flex gap-2.5">
-                        <span className="text-[#006FEE] shrink-0 mt-1.5">•</span>
+                        <span className="text-[var(--ink-muted)] shrink-0">•</span>
                         <span>{achievement}</span>
                       </li>
                     ))}

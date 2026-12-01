@@ -8,8 +8,7 @@ interface ContentParagraphProps {
 export default function ContentParagraph({ children, className = '' }: ContentParagraphProps) {
   return (
     <p 
-      className={`text-sm sm:text-base dark:text-white/70 text-black/70 leading-relaxed ${className}`}
-      style={{ letterSpacing: '-0.02em' }}
+      className={`text-[15px] sm:text-base text-[var(--ink-secondary)] leading-relaxed max-w-[65ch] ${className}`}
     >
       {children}
     </p>

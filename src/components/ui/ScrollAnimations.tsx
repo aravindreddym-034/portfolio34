@@ -17,7 +17,7 @@ export const ScrollProgress = ({ className = '' }: ScrollProgressProps) => {
 
   return (
     <motion.div
-      className={`fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-600 transform-gpu z-50 ${className}`}
+      className={`fixed top-0 left-0 right-0 h-0.5 bg-[var(--ink-primary)] transform-gpu z-50 ${className}`}
       style={{ scaleX, transformOrigin: "0%" }}
     />
   )
@@ -48,19 +48,19 @@ export const ScrollToTop = () => {
 
   return (
     <motion.button
-      className={`fixed bottom-8 right-8 z-200 p-3 bg-black dark:bg-white text-white dark:text-black rounded-full shadow-lg hover:shadow-xl transition-shadow`}
+      className="fixed bottom-8 right-8 z-200 p-3 bg-[var(--ink-primary)] text-[var(--background)] border border-[var(--border-hairline)] rounded-full transition-opacity hover:opacity-85 cursor-pointer"
       onClick={scrollToTop}
+      aria-label="Scroll to top"
       initial={{ opacity: 0, scale: 0 }}
       animate={{ 
         opacity: isVisible ? 1 : 0, 
         scale: isVisible ? 1 : 0 
       }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      whileTap={{ scale: 0.95 }}
     >
       <svg
-        className="w-5 h-5"
+        className="w-4 h-4"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"

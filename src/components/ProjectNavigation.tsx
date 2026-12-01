@@ -20,8 +20,8 @@ export const ProjectNavigation = ({ currentProject, allProjects }: ProjectNaviga
   }
 
   return (
-    <div className="w-full border-t border-neutral-300 dark:border-neutral-700 pt-6 sm:pt-8 mt-6 sm:mt-8">
-      <div className="flex items-end justify-between">
+    <div className="w-full border-t border-[var(--border-hairline)] pt-6 sm:pt-8 mt-8">
+      <div className="flex items-end justify-between gap-4">
         {previousProject ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -35,17 +35,15 @@ export const ProjectNavigation = ({ currentProject, allProjects }: ProjectNaviga
                   userSelect: 'none'
                 }}
               >
-                <span className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mb-1 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
+                <span className="text-xs sm:text-[13px] text-[var(--ink-muted)] mb-1 group-hover:text-[var(--ink-primary)] transition-colors">
                   Previous
                 </span>
-                <span className="text-base sm:text-lg md:text-xl font-medium text-neutral-900 dark:text-neutral-100 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
+                <span className="text-base sm:text-lg font-medium text-[var(--ink-primary)] group-hover:underline underline-offset-4">
                   {previousProject.title}
                 </span>
               </Link>
             </TooltipTrigger>
-            <TooltipContent>
-              View previous project
-            </TooltipContent>
+            <TooltipContent>View previous project</TooltipContent>
           </Tooltip>
         ) : (
           <div />
@@ -64,21 +62,18 @@ export const ProjectNavigation = ({ currentProject, allProjects }: ProjectNaviga
                   userSelect: 'none'
                 }}
               >
-                <span className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mb-1 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
+                <span className="text-xs sm:text-[13px] text-[var(--ink-muted)] mb-1 group-hover:text-[var(--ink-primary)] transition-colors">
                   Next
                 </span>
-                <span className="text-base sm:text-lg md:text-xl font-medium text-neutral-900 dark:text-neutral-100 group-hover:text-neutral-700 dark:group-hover:text-neutral-300 transition-colors">
+                <span className="text-base sm:text-lg font-medium text-[var(--ink-primary)] group-hover:underline underline-offset-4 text-right">
                   {nextProject.title}
                 </span>
               </Link>
             </TooltipTrigger>
-            <TooltipContent>
-              View next project
-            </TooltipContent>
+            <TooltipContent>View next project</TooltipContent>
           </Tooltip>
         )}
       </div>
     </div>
   );
 };
-

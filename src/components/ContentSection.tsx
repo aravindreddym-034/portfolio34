@@ -16,21 +16,23 @@ export default function ContentSection({
   background = false
 }: ContentSectionProps) {
   const bgClass = background 
-    ? 'dark:bg-white/[0.01] bg-black/[0.01]' 
+    ? 'bg-[var(--surface-subtle)]' 
     : ''
 
   return (
     <div className={`sm:px-8 px-4 ${bgClass} ${className}`}>
-      {title && (
-        <div className="pb-6">
+      {(title || subtitle) && (
+        <div className={title ? "pb-4" : "pb-1"}>
           {subtitle && (
-            <p className="text-sm sm:text-md opacity-30">{subtitle}</p>
+            <p className="text-sm sm:text-[15px] font-medium text-[var(--ink-muted)]">{subtitle}</p>
           )}
-          <p 
-            className="text-md sm:text-lg font-medium" 
-            style={{ letterSpacing: '-0.02em' }}
-            dangerouslySetInnerHTML={{ __html: title }}
-          />
+          {title && (
+            <p 
+              className="text-lg font-medium text-[var(--ink-primary)] mt-1" 
+              style={{ letterSpacing: '-0.02em' }}
+              dangerouslySetInnerHTML={{ __html: title }}
+            />
+          )}
         </div>
       )}
       {children}

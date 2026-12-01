@@ -19,23 +19,37 @@ export default function FadeIn({
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const show = () => {
+      if (delay > 0) {
+        timer = setTimeout(() => setIsVisible(true), delay * 1000)
+      } else {
+        setIsVisible(true)
+      }
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setTimeout(() => {
-            setIsVisible(true)
-          }, delay * 1000)
+          show()
           observer.disconnect()
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.01 }
     )
 
     if (ref.current) {
       observer.observe(ref.current)
     }
 
-    return () => observer.disconnect()
+    // Fallback so tall sections never remain invisible
+    const fallbackTimer = setTimeout(() => setIsVisible(true), (delay + 0.5) * 1000)
+
+    return () => {
+      observer.disconnect()
+      if (timer) clearTimeout(timer)
+      clearTimeout(fallbackTimer)
+    }
   }, [delay])
 
   return (
@@ -51,4 +65,3 @@ export default function FadeIn({
     </div>
   )
 }
-

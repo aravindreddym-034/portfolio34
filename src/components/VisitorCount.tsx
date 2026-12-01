@@ -49,9 +49,9 @@ export function VisitorCount({ className }: { className?: string }) {
 
   if (loading) {
     return (
-      <div className="inline-flex items-center gap-2 bg-neutral-100 dark:bg-neutral-800 rounded-full px-4 py-2">
-        <div className="w-5 h-5 bg-neutral-200 dark:bg-neutral-700 rounded animate-pulse" />
-        <div className="w-32 h-4 bg-neutral-200 dark:bg-neutral-700 rounded animate-pulse" />
+      <div className="inline-flex items-center gap-2 bg-[var(--surface-subtle)] border border-[var(--border-hairline)] rounded-full px-3.5 py-1.5">
+        <div className="w-4 h-4 bg-[var(--surface-hover)] rounded animate-pulse" />
+        <div className="w-28 h-3.5 bg-[var(--surface-hover)] rounded animate-pulse" />
       </div>
     )
   }
@@ -61,12 +61,10 @@ export function VisitorCount({ className }: { className?: string }) {
   }
 
   return (
-    <div className={`inline-flex items-center gap-2.5 bg-neutral-100 dark:bg-neutral-800 rounded-full px-4 py-2.5 ${className || ''}`}>
-      <div className="w-6 h-6 bg-neutral-200 dark:bg-neutral-700 rounded flex items-center justify-center">
-        <Eye className="w-4 h-4 text-neutral-600 dark:text-neutral-400" />
-      </div>
-      <span className="text-sm text-neutral-600 dark:text-neutral-400">
-        You are the <span className="font-semibold text-black dark:text-white">{stats.uniqueVisitors.toLocaleString()}<sup className="text-[10px]">th</sup></span> visitor
+    <div className={`inline-flex items-center gap-2 bg-[var(--surface-subtle)] border border-[var(--border-hairline)] rounded-full px-3.5 py-1.5 ${className || ''}`}>
+      <Eye className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+      <span className="text-xs sm:text-[13px] text-[var(--ink-muted)] tabular-nums">
+        Visitor #<span className="font-medium text-[var(--ink-primary)]">{stats.uniqueVisitors.toLocaleString()}</span>
       </span>
     </div>
   )

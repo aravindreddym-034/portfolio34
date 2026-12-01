@@ -4,8 +4,8 @@ import { fetchRepositoryStars } from '@/lib/github'
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
-    const owner = searchParams.get('owner') || 'Atharvsinh-codez'
-    const repo = searchParams.get('repo') || 'portfolio'
+    const owner = searchParams.get('owner') || 'aravindreddym-034'
+    const repo = searchParams.get('repo') || 'Brazilian-Ecommerce-Analytics'
 
     const stars = await fetchRepositoryStars(owner, repo)
 
@@ -20,4 +20,3 @@ export async function GET(request: NextRequest) {
     }, { status: 500 })
   }
 }
-

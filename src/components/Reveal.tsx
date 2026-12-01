@@ -17,11 +17,12 @@ export const Reveal = ({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           if (delay > 0) {
-            setTimeout(() => {
+            timer = setTimeout(() => {
               setIsVisible(true);
             }, delay * 1000);
           } else {
@@ -30,14 +31,20 @@ export const Reveal = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.05 }
     );
 
     if (ref.current) {
       observer.observe(ref.current);
     }
 
-    return () => observer.disconnect();
+    const fallbackTimer = setTimeout(() => setIsVisible(true), (delay + 0.6) * 1000);
+
+    return () => {
+      observer.disconnect();
+      if (timer) clearTimeout(timer);
+      clearTimeout(fallbackTimer);
+    };
   }, [delay]);
 
   return (

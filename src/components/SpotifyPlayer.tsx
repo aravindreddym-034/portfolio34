@@ -57,7 +57,6 @@ export default function SpotifyPlayer({
         audio.addEventListener('durationchange', handleDurationChange)
         audio.addEventListener('ended', handleEnded)
 
-        // Try to get duration on mount
         if (audio.duration && !isNaN(audio.duration) && audio.duration > 0) {
             setDuration(audio.duration)
         }
@@ -82,7 +81,6 @@ export default function SpotifyPlayer({
             try {
                 await audio.play()
                 setIsPlaying(true)
-                // Update duration after play starts
                 if (audio.duration && !isNaN(audio.duration) && audio.duration > 0) {
                     setDuration(audio.duration)
                 }
@@ -121,16 +119,16 @@ export default function SpotifyPlayer({
             <audio ref={audioRef} src={audioSrc} preload="auto" />
 
             {/* Main Card */}
-            <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6">
+            <div className="bg-[var(--surface)] rounded-xl border border-[var(--border-hairline)] p-4 sm:p-5">
                 {/* Top Row - Album art, info, and play button */}
                 <div className="flex items-center gap-4">
                     {/* Album Art */}
-                    <div className="shrink-0 w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-lg overflow-hidden">
+                    <div className="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden border border-[var(--border-hairline)]">
                         <Image
                             src={albumArt}
                             alt={songName}
-                            width={72}
-                            height={72}
+                            width={64}
+                            height={64}
                             className="w-full h-full object-cover"
                             unoptimized
                         />
@@ -138,91 +136,71 @@ export default function SpotifyPlayer({
 
                     {/* Song Info */}
                     <div className="flex-1 min-w-0">
-                        {/* Spotify Label */}
                         <div className="flex items-center gap-1.5 mb-0.5">
                             <svg
                                 viewBox="0 0 24 24"
-                                className="w-4 h-4 text-[#1DB954] drop-shadow-[0_0_6px_rgba(29,185,84,0.6)]"
+                                className="w-3.5 h-3.5 text-[#1DB954]"
                                 fill="currentColor"
-                                style={{ filter: 'drop-shadow(0 0 4px rgba(29, 185, 84, 0.5))' }}
+                                aria-hidden="true"
                             >
                                 <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
                             </svg>
-                            <span className="text-sm text-neutral-500 dark:text-neutral-400">Last played</span>
+                            <span className="text-xs font-medium text-[var(--ink-muted)]">Last played</span>
                         </div>
 
-                        {/* Song Title - Clickable */}
                         <a
                             href={trackUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-black dark:text-white text-base hover:underline cursor-pointer block"
+                            className="font-medium text-[var(--ink-primary)] text-sm sm:text-base hover:underline cursor-pointer block truncate"
                         >
                             {songName}
                         </a>
 
-                        {/* Artists */}
-                        <p className="text-sm text-[#1DB954]">
-                            by {artists}
+                        <p className="text-xs sm:text-[13px] text-[var(--ink-muted)] truncate">
+                            {artists}
                         </p>
                     </div>
 
                     {/* Play/Pause Button */}
                     <button
                         onClick={togglePlay}
-                        className="shrink-0 w-11 h-11 flex items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-500 transition-all bg-white dark:bg-neutral-800 cursor-pointer hover:scale-105 active:scale-95"
+                        className="shrink-0 w-10 h-10 flex items-center justify-center rounded-full border border-[var(--border-hairline)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] transition-colors bg-[var(--surface)] cursor-pointer"
                         aria-label={isPlaying ? 'Pause' : 'Play'}
                     >
                         {isPlaying ? (
-                            <Pause className="w-5 h-5 text-neutral-800 dark:text-white" fill="currentColor" />
+                            <Pause className="w-4 h-4 text-[var(--ink-primary)]" fill="currentColor" />
                         ) : (
-                            <Play className="w-5 h-5 text-neutral-800 dark:text-white ml-0.5" fill="currentColor" />
+                            <Play className="w-4 h-4 text-[var(--ink-primary)] ml-0.5" fill="currentColor" />
                         )}
                     </button>
                 </div>
 
                 {/* Expanded Player - Progress Bar */}
                 {isExpanded && (
-                    <div className="mt-5 pt-5 border-t border-neutral-200 dark:border-neutral-800">
-                        {/* Song Info Row */}
-                        <div className="mb-3">
-                            <h5 className="font-semibold text-black dark:text-white text-base">
-                                {songName}
-                            </h5>
-                            <p className="text-sm text-[#1DB954]">
-                                {artists}
-                            </p>
-                        </div>
-
-                        {/* Progress Bar */}
+                    <div className="mt-4 pt-4 border-t border-[var(--border-hairline)]">
                         <div className="flex items-center gap-3">
-                            <span className="text-xs text-neutral-500 dark:text-neutral-400 w-8 text-right tabular-nums">
+                            <span className="text-xs text-[var(--ink-muted)] w-8 text-right tabular-nums">
                                 {formatTime(currentTime)}
                             </span>
 
-                            {/* Clickable Progress Bar */}
                             <div
                                 ref={progressRef}
                                 onClick={handleProgressClick}
                                 className="flex-1 relative h-1 cursor-pointer group"
                             >
-                                {/* Track background */}
-                                <div className="absolute inset-0 bg-neutral-200 dark:bg-neutral-700 rounded-full" />
-
-                                {/* Progress fill */}
+                                <div className="absolute inset-0 bg-[var(--surface-hover)] rounded-full" />
                                 <div
-                                    className="absolute left-0 top-0 bottom-0 bg-neutral-800 dark:bg-white rounded-full transition-all"
+                                    className="absolute left-0 top-0 bottom-0 bg-[#1DB954] rounded-full transition-all"
                                     style={{ width: `${progressPercent}%` }}
                                 />
-
-                                {/* Thumb */}
                                 <div
-                                    className="absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-neutral-800 dark:bg-white rounded-full shadow-sm transition-all group-hover:scale-125"
-                                    style={{ left: `calc(${Math.min(Math.max(progressPercent, 0), 100)}% - 6px)` }}
+                                    className="absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-[#1DB954] rounded-full"
+                                    style={{ left: `calc(${Math.min(Math.max(progressPercent, 0), 100)}% - 5px)` }}
                                 />
                             </div>
 
-                            <span className="text-xs text-neutral-500 dark:text-neutral-400 w-8 tabular-nums">
+                            <span className="text-xs text-[var(--ink-muted)] w-8 tabular-nums">
                                 {formatTime(duration)}
                             </span>
                         </div>

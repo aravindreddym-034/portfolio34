@@ -7,13 +7,15 @@ interface BlogContentProps {
 
 export const BlogContent: FC<BlogContentProps> = ({ blog }) => {
   return (
-    <article className="prose prose-neutral dark:prose-invert prose-headings:font-medium max-w-none">
-      <header className="mb-6 sm:mb-8 md:mb-12 not-prose">
-        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-medium mb-3 sm:mb-4 md:mb-6 break-words">{blog.question}</h1>
+    <article className="max-w-[65ch]">
+      <header className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-4xl font-[family-name:var(--font-instrument-serif)] leading-tight tracking-[-0.01em] text-[var(--ink-primary)] mb-4 break-words">
+          {blog.question}
+        </h1>
       </header>
 
-      <div className="content prose-sm sm:prose-base md:prose-lg">
-        <div className="whitespace-pre-wrap leading-relaxed text-neutral-700 dark:text-neutral-300">
+      <div className="space-y-4">
+        <div className="whitespace-pre-wrap text-[15px] sm:text-base leading-relaxed text-[var(--ink-secondary)]">
           {blog.answer}
         </div>
       </div>

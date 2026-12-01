@@ -6,7 +6,7 @@ import { ScrollToTop } from "@/components/ui/ScrollAnimations"
 import GradualBlur from "@/components/GradualBlur"
 
 const hkGrotesk = Hanken_Grotesk({
-  weight: ['400'],
+  weight: ['400', '500', '600', '700'],
   style: 'normal',
   subsets: ['latin'],
   variable: '--font-hk-grotesk',
@@ -16,25 +16,26 @@ const hkGrotesk = Hanken_Grotesk({
 
 const instrumentSerif = Instrument_Serif({
   weight: ['400'],
-  style: 'normal',
+  style: ['normal', 'italic'],
   subsets: ['latin'],
-  variable: '--font-instrument-serif'
+  variable: '--font-instrument-serif',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.athrix.me'),
-  title: 'Atharvsinh Jadav',
-  description: 'I build products that solve real problems. Available for new opportunities.',
+  title: 'Aravind Reddy M — Data Analyst Portfolio',
+  description: 'Transforming raw data into meaningful insights. B.Tech CSE (Data Science) student passionate about SQL, Python, Power BI, Statistics, and Machine Learning.',
   openGraph: {
-    url: 'https://www.athrix.me/',
-    siteName: 'Atharvsinh Jadav Portfolio',
+    siteName: 'Aravind Reddy M Portfolio',
+    title: 'Aravind Reddy M — Data Analyst Portfolio',
+    description: 'Transforming raw data into meaningful insights using SQL, Python, Power BI, and Machine Learning.',
     locale: 'en_US',
     type: 'website',
     images: [{
       url: '/open-graph.png',
       width: 1200,
       height: 630,
-      alt: 'Atharvsinh Jadav - Portfolio'
+      alt: 'Aravind Reddy M - Data Analyst Portfolio'
     }],
   },
 };
@@ -46,9 +47,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <meta name="google-site-verification" content="tMCNs2fgM6voEHBd3JsySffMFSiUCQDEFEF1iYI3-ZQ" />
-      </head>
       <body className={`${hkGrotesk.className} ${instrumentSerif.variable}`} suppressHydrationWarning={true}>
         <ThemeProvider
           attribute="class"
@@ -61,20 +59,14 @@ export default function RootLayout({
           </div>
           <GradualBlur
             position="bottom"
-            height="5rem"
+            height="4rem"
             target="page"
             zIndex={1}
-            strength={2}
-            divCount={5}
+            strength={1.5}
+            divCount={4}
           />
           <ScrollToTop />
         </ThemeProvider>
-        <script
-          src="https://cdn.databuddy.cc/databuddy.js"
-          data-client-id="2cYj0B5Uv0T4q70DhnoAc"
-          data-enable-batching="true"
-          async
-        ></script>
       </body>
     </html>
   );

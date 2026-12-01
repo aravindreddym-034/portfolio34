@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import { PROFILE } from '@/data/profile'
 
 interface BannerSectionProps {
   quote?: string
@@ -8,23 +9,25 @@ interface BannerSectionProps {
 }
 
 export default function BannerSection({
-  quote = "You make your own luck if you stay at it long enough.",
-  bannerImage = "/banner.jpg"
+  quote = PROFILE.headline,
+  bannerImage = PROFILE.banner
 }: BannerSectionProps) {
   return (
     <div className="w-full mb-2 relative">
-      <div className="relative" style={{ height: 'auto' }}>
+      <div className="relative border-b border-[var(--border-hairline)] overflow-hidden" style={{ height: 'auto' }}>
         <Image
           alt="Banner"
           width={1240}
           height={900}
-          className="rounded-none w-full h-[200px] sm:h-[270px] object-cover"
+          className="rounded-none w-full h-[210px] sm:h-[260px] object-cover object-center"
           src={bannerImage}
           style={{ color: 'transparent', minHeight: '100px' }}
           priority
         />
-        <div className="absolute inset-0 flex items-center justify-center px-4">
-          <p className="text-white text-base sm:text-xl italic font-[family-name:var(--font-instrument-serif)] text-center">{quote}</p>
+        <div className="absolute inset-0 bg-black/40 flex items-center justify-center px-6">
+          <p className="text-white text-base sm:text-xl italic font-[family-name:var(--font-instrument-serif)] tracking-[-0.01em] text-center max-w-xl">
+            {quote}
+          </p>
         </div>
       </div>
     </div>

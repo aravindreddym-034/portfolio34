@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { SectionHeading } from './SectionHeading'
 
 interface ContributionDay {
     date: string
@@ -16,18 +17,18 @@ interface GitHubActivityProps {
     username?: string
 }
 
-export default function GitHubActivity({ username = 'Atharvsinh-codez' }: GitHubActivityProps) {
+export default function GitHubActivity({ username = 'aravindreddym-034' }: GitHubActivityProps) {
     const [contributions, setContributions] = useState<ContributionWeek[]>([])
     const [totalContributions, setTotalContributions] = useState(0)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
+    const [hoveredDay, setHoveredDay] = useState<{ count: number; date: string; x: number; y: number } | null>(null)
 
     useEffect(() => {
         const fetchContributions = async () => {
             try {
                 setLoading(true)
 
-                // Fetch contributions for 2025 and 2026
                 const [response2025, response2026] = await Promise.all([
                     fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=2025`),
                     fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=2026`)
@@ -40,28 +41,19 @@ export default function GitHubActivity({ username = 'Atharvsinh-codez' }: GitHub
                 const data2025 = await response2025.json()
                 const data2026 = await response2026.json()
 
-                // Combine and filter: Feb 2025 to Jan 2026
-                const allContributions: { date: string; count: number; level: number }[] = []
+                const today = new Date()
+                const oneYearAgo = new Date()
+                oneYearAgo.setFullYear(today.getFullYear() - 1)
 
-                // Add 2025 contributions from February onwards
-                if (data2025.contributions) {
-                    data2025.contributions.forEach((day: { date: string; count: number; level: number }) => {
-                        const date = new Date(day.date)
-                        if (date.getMonth() >= 1) { // February = 1
-                            allContributions.push(day)
-                        }
-                    })
-                }
+                const combined: ContributionDay[] = [
+                    ...(data2025.contributions || []),
+                    ...(data2026.contributions || []),
+                ]
 
-                // Add 2026 contributions (January only, up to current date)
-                if (data2026.contributions) {
-                    data2026.contributions.forEach((day: { date: string; count: number; level: number }) => {
-                        const date = new Date(day.date)
-                        if (date.getMonth() === 0) { // January = 0
-                            allContributions.push(day)
-                        }
-                    })
-                }
+                const allContributions = combined.filter((day) => {
+                    const d = new Date(day.date)
+                    return d >= oneYearAgo && d <= today
+                })
 
                 const weeks: ContributionWeek[] = []
                 let currentWeek: ContributionDay[] = []
@@ -72,7 +64,6 @@ export default function GitHubActivity({ username = 'Atharvsinh-codez' }: GitHub
                     const date = new Date(day.date)
                     const dayOfWeek = date.getDay()
 
-                    // For the first day, pad the week with empty days if it doesn't start on Sunday
                     if (isFirstDay && dayOfWeek !== 0) {
                         for (let i = 0; i < dayOfWeek; i++) {
                             currentWeek.push({
@@ -118,23 +109,14 @@ export default function GitHubActivity({ username = 'Atharvsinh-codez' }: GitHub
     }, [username])
 
     const getContributionColor = (level: number) => {
-        const colors = {
-            light: [
-                'bg-neutral-100',
-                'bg-green-200',
-                'bg-green-300',
-                'bg-green-400',
-                'bg-green-600'
-            ],
-            dark: [
-                'dark:bg-neutral-800',
-                'dark:bg-green-900',
-                'dark:bg-green-700',
-                'dark:bg-green-500',
-                'dark:bg-green-400'
-            ]
-        }
-        return `${colors.light[level]} ${colors.dark[level]}`
+        const colors = [
+            'bg-zinc-100 dark:bg-zinc-900',
+            'bg-emerald-200 dark:bg-emerald-950',
+            'bg-emerald-300 dark:bg-emerald-700',
+            'bg-emerald-500 dark:bg-emerald-500',
+            'bg-emerald-600 dark:bg-emerald-400'
+        ]
+        return colors[level] || colors[0]
     }
 
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -144,16 +126,14 @@ export default function GitHubActivity({ username = 'Atharvsinh-codez' }: GitHub
 
         const labels: { month: string; position: number }[] = []
         let currentMonth = -1
-        let lastLabelPosition = -10 // Ensure first label always shows
+        let lastLabelPosition = -10
 
         contributions.forEach((week, weekIndex) => {
-            // Find a day with a valid date in this week
             const validDay = week.contributionDays.find(day => day.date !== '')
             if (validDay) {
                 const date = new Date(validDay.date)
                 const month = date.getMonth()
 
-                // Always add the first month, then check spacing for others
                 if (currentMonth === -1) {
                     currentMonth = month
                     labels.push({ month: months[month], position: weekIndex })
@@ -178,18 +158,17 @@ export default function GitHubActivity({ username = 'Atharvsinh-codez' }: GitHub
         return (
             <div className="w-full">
                 <div className="mb-4">
-                    <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-1">Featured</p>
-                    <h3 className="text-xl font-semibold text-black dark:text-white mb-1">GitHub Activity</h3>
-                    <div className="h-4 w-40 bg-neutral-200 dark:bg-neutral-700 rounded animate-pulse" />
+                    <SectionHeading title="GitHub Activity" className="mb-1" />
+                    <div className="h-4 w-40 bg-[var(--surface-subtle)] rounded animate-pulse" />
                 </div>
-                <div className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6">
+                <div className="bg-[var(--surface)] rounded-xl border border-[var(--border-hairline)] p-4 sm:p-6">
                     <div className="grid grid-cols-[repeat(53,1fr)] gap-[2px]">
                         {Array.from({ length: 53 }).map((_, weekIndex) => (
                             <div key={weekIndex} className="flex flex-col gap-[2px]">
                                 {Array.from({ length: 7 }).map((_, dayIndex) => (
                                     <div
                                         key={dayIndex}
-                                        className="aspect-square w-full rounded-[2px] bg-neutral-200 dark:bg-neutral-700 animate-pulse"
+                                        className="aspect-square w-full rounded-[2px] bg-[var(--surface-subtle)] animate-pulse"
                                     />
                                 ))}
                             </div>
@@ -203,12 +182,9 @@ export default function GitHubActivity({ username = 'Atharvsinh-codez' }: GitHub
     if (error) {
         return (
             <div className="w-full">
-                <div className="mb-4">
-                    <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-1">Featured</p>
-                    <h3 className="text-xl font-semibold text-black dark:text-white mb-1">GitHub Activity</h3>
-                </div>
-                <div className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-6">
-                    <p className="text-neutral-500 dark:text-neutral-400 text-center">{error}</p>
+                <SectionHeading title="GitHub Activity" className="mb-4" />
+                <div className="bg-[var(--surface)] rounded-xl border border-[var(--border-hairline)] p-6">
+                    <p className="text-[var(--ink-muted)] text-sm text-center">{error}</p>
                 </div>
             </div>
         )
@@ -216,23 +192,40 @@ export default function GitHubActivity({ username = 'Atharvsinh-codez' }: GitHub
 
     return (
         <div className="w-full">
-            <div className="mb-4">
-                <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-1">Featured</p>
-                <h3 className="text-xl font-semibold text-black dark:text-white mb-1">GitHub Activity</h3>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                    Total: <span className="font-semibold text-black dark:text-white">{totalContributions.toLocaleString()}</span> contributions
-                </p>
-            </div>
+            <SectionHeading
+                title="GitHub Activity"
+                className="mb-4"
+                rightSlot={
+                    <p className="text-xs sm:text-[13px] text-[var(--ink-muted)] tabular-nums">
+                        <span className="font-medium text-[var(--ink-primary)]">{totalContributions.toLocaleString()}</span> contributions
+                    </p>
+                }
+            />
 
             <div
-                className="bg-white dark:bg-neutral-900 rounded-xl border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6 shadow-sm"
+                className="relative bg-[var(--surface)] rounded-xl border border-[var(--border-hairline)] p-4 sm:p-5"
                 role="img"
                 aria-label={`GitHub contribution graph showing ${totalContributions} contributions in the last year`}
+                onMouseLeave={() => setHoveredDay(null)}
             >
-                {/* Month labels - responsive positioning */}
+                {hoveredDay && (
+                    <div
+                        className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md bg-[var(--ink-primary)] text-[var(--background)] px-2.5 py-1 text-xs font-medium tabular-nums"
+                        style={{ left: hoveredDay.x, top: hoveredDay.y - 8 }}
+                    >
+                        {hoveredDay.count} {hoveredDay.count === 1 ? 'contribution' : 'contributions'} on{' '}
+                        {new Date(`${hoveredDay.date}T00:00:00`).toLocaleDateString('en-US', {
+                            weekday: 'short',
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                        })}
+                    </div>
+                )}
+
                 <div className="relative mb-2">
                     <div
-                        className="grid text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400"
+                        className="grid text-[10px] sm:text-xs text-[var(--ink-muted)]"
                         style={{ gridTemplateColumns: `repeat(${totalWeeks || 53}, 1fr)` }}
                     >
                         {monthLabels.map((label, index) => (
@@ -247,32 +240,43 @@ export default function GitHubActivity({ username = 'Atharvsinh-codez' }: GitHub
                     </div>
                 </div>
 
-                {/* Contribution grid - fits container width */}
                 <div
                     className="grid gap-[2px]"
                     style={{ gridTemplateColumns: `repeat(${totalWeeks || 53}, 1fr)` }}
                 >
                     {contributions.map((week, weekIndex) => (
                         <div key={weekIndex} className="flex flex-col gap-[2px]">
-                            {week.contributionDays.map((day, dayIndex) => (
-                                <div
-                                    key={dayIndex}
-                                    className={`aspect-square w-full rounded-[2px] transition-colors ${getContributionColor(day.level)}`}
-                                    title={`${day.count} contributions on ${new Date(day.date).toLocaleDateString('en-US', {
-                                        weekday: 'short',
-                                        month: 'short',
-                                        day: 'numeric',
-                                        year: 'numeric'
-                                    })}`}
-                                    aria-label={`${day.count} contributions on ${day.date}`}
-                                />
-                            ))}
+                            {week.contributionDays.map((day, dayIndex) => {
+                                const showTooltip = (el: HTMLElement) => {
+                                    if (!day.date) return
+                                    const rect = el.getBoundingClientRect()
+                                    setHoveredDay({
+                                        count: day.count,
+                                        date: day.date,
+                                        x: rect.left + rect.width / 2,
+                                        y: rect.top,
+                                    })
+                                }
+
+                                return (
+                                    <div
+                                        key={dayIndex}
+                                        tabIndex={day.date ? 0 : undefined}
+                                        onMouseEnter={(e) => showTooltip(e.currentTarget)}
+                                        onFocus={(e) => showTooltip(e.currentTarget)}
+                                        onBlur={() => setHoveredDay(null)}
+                                        className={`aspect-square w-full rounded-[2px] transition-colors ${
+                                            day.date ? `${getContributionColor(day.level)} cursor-pointer` : 'bg-transparent'
+                                        }`}
+                                        aria-label={day.date ? `${day.count} ${day.count === 1 ? 'contribution' : 'contributions'} on ${day.date}` : undefined}
+                                    />
+                                )
+                            })}
                         </div>
                     ))}
                 </div>
 
-                {/* Legend */}
-                <div className="flex items-center justify-end mt-4 gap-2 text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400">
+                <div className="flex items-center justify-end mt-4 gap-2 text-[10px] sm:text-xs text-[var(--ink-muted)]">
                     <span>Less</span>
                     <div className="flex gap-[2px]">
                         {[0, 1, 2, 3, 4].map((level) => (
