@@ -30,55 +30,44 @@ export default function NewHeroSection() {
 
         {/* Main Content */}
         <div className="mx-auto sm:w-[calc(100%-120px)] w-full max-w-4xl sm:px-0">
-          {/* Banner Section */}
-          <Reveal delay={0.05}>
-            <BannerSection />
-          </Reveal>
-
-          {/* Profile Header */}
-          <Reveal delay={0.1}>
-            <ProfileHeader />
-          </Reveal>
+          {/* Above-the-fold Hero renders immediately without opacity-0 delay */}
+          <BannerSection />
+          <ProfileHeader />
 
           {/* Content Flow */}
           <div className="text-base">
             {/* Current Role Section */}
-            <Reveal delay={0.05}>
-              <ContentSection
-                subtitle={PROFILE.roleSubtitle}
-                title=""
-                className="mt-5"
-              >
-                <div />
-              </ContentSection>
-            </Reveal>
+            <ContentSection
+              subtitle={PROFILE.roleSubtitle}
+              title=""
+              className="mt-5"
+            >
+              <div />
+            </ContentSection>
 
             <SectionBorder className="mt-5" />
 
             {/* Intro Section */}
-            <Reveal delay={0.05}>
-              <ContentSection className="py-7 sm:py-8">
-                <ContentParagraph>
-                  <span className="font-medium text-[var(--ink-primary)]">{PROFILE.introLead}</span>{" "}
-                  {PROFILE.introBody}
-                </ContentParagraph>
-              </ContentSection>
-            </Reveal>
+            <ContentSection className="py-7 sm:py-8">
+              <ContentParagraph>
+                <span className="font-medium text-[var(--ink-primary)]">{PROFILE.introLead}</span>{" "}
+                {PROFILE.introBody}
+              </ContentParagraph>
+            </ContentSection>
 
             <SectionBorder />
 
             {/* Education & Credentials Section */}
-            <Reveal delay={0.05}>
+            <Reveal>
               <section className="sm:px-8 px-4 py-7 sm:py-8">
                 <SectionHeading title="Education & Credentials" className="mb-4" />
                 <ExperienceContent />
               </section>
+              <SectionBorder />
             </Reveal>
 
-            <SectionBorder />
-
             {/* Projects / Works */}
-            <Reveal delay={0.05}>
+            <Reveal>
               <section className="sm:px-8 px-4 py-7 sm:py-8">
                 <SectionHeading title="Projects" actionHref="/projects" />
 
@@ -88,54 +77,49 @@ export default function NewHeroSection() {
                   ))}
                 </div>
               </section>
+              <SectionBorder />
             </Reveal>
 
-            <SectionBorder />
-
             {/* About & GitHub Activity */}
-            <Reveal delay={0.05}>
+            <Reveal>
               <section className="sm:px-8 px-4 py-7 sm:py-8 space-y-8">
                 <AboutMe />
                 <GitHubActivity username="aravindreddym-034" />
               </section>
+              <SectionBorder />
             </Reveal>
 
-            <SectionBorder />
-
             {/* Thoughts Section */}
-            <Reveal delay={0.05}>
+            <Reveal>
               <section className="sm:px-8 px-4 py-7 sm:py-8">
                 <SectionHeading title="Thoughts" actionHref="/blogs" className="mb-3 sm:mb-4" />
-                <div className="space-y-0 group">
+                <div className="space-y-3">
                   {faqs.map((faq) => (
                     <FAQCard key={faq.id} faq={faq} />
                   ))}
                 </div>
               </section>
+              <SectionBorder />
             </Reveal>
 
-            <SectionBorder />
-
             {/* Tech Stack Section */}
-            <Reveal delay={0.05}>
+            <Reveal>
               <section className="sm:px-8 px-4 py-7 sm:py-8">
                 <TechStackMarquee className="w-full" />
               </section>
+              <SectionBorder />
             </Reveal>
 
-            <SectionBorder />
-
             {/* Call to Action */}
-            <Reveal delay={0.05}>
+            <Reveal>
               <section className="sm:px-8 px-4 py-7 sm:py-8">
                 <CallToAction />
               </section>
+              <SectionBorder />
             </Reveal>
 
-            <SectionBorder />
-
             {/* Reachout Section */}
-            <Reveal delay={0.05}>
+            <Reveal>
               <div className="pt-2">
                 <Reachout />
               </div>

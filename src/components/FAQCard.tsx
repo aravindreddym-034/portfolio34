@@ -1,83 +1,156 @@
 'use client'
 
-import { FC, useState } from 'react'
+import { FC, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import Link from 'next/link'
 import { FAQ } from '@/types/blog'
-import { ChevronDown, X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { FormattedProse } from './FormattedProse'
 
 interface FAQCardProps {
-    faq: FAQ
+  faq: FAQ
 }
 
 export const FAQCard: FC<FAQCardProps> = ({ faq }) => {
-    const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
+  const preview = faq.answer.split('\n\n')[0] || ''
+  const wordCount = faq.answer.trim().split(/\s+/).length
+  const readMinutes = Math.max(1, Math.ceil(wordCount / 200))
 
-    return (
-        <>
-            <article
-                className="group/item cursor-pointer touch-manipulation"
-                onClick={() => setIsOpen(true)}
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false)
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen])
+
+  const modal = mounted
+    ? createPortal(
+        <AnimatePresence>
+          {isOpen && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={`thought-title-${faq.id}`}
             >
-                <div className="flex items-center justify-between gap-4 py-5 border-b border-[var(--border-hairline)] transition-opacity duration-200 group-has-hover:opacity-55 group-has-hover:group-hover/item:opacity-100">
-                    <h3 className="text-[15px] sm:text-base leading-snug text-[var(--ink-primary)] font-medium flex-1">
-                        {faq.question}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                className="fixed inset-0 backdrop-blur-sm bg-black/50 dark:bg-black/70"
+                onClick={() => setIsOpen(false)}
+              />
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 10 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative z-10 w-full max-w-xl max-h-[85vh] flex flex-col bg-[var(--surface)] text-[var(--ink-primary)] rounded-2xl border border-[var(--border-hairline)] overflow-hidden"
+              >
+                {/* Modal Header */}
+                <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-[var(--border-hairline)] flex items-start justify-between gap-4 shrink-0">
+                  <div className="space-y-1 min-w-0">
+                    <h3
+                      id={`thought-title-${faq.id}`}
+                      className="text-xl sm:text-2xl font-[family-name:var(--font-instrument-serif)] leading-snug tracking-[-0.01em] text-[var(--ink-primary)]"
+                    >
+                      {faq.question}
                     </h3>
-                    <ChevronDown className="w-4 h-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover/item:translate-y-0.5 shrink-0" />
+                    <p className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
+                      {readMinutes} min read
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setIsOpen(false)}
+                    className="w-8 h-8 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                    aria-label="Close dialog"
+                  >
+                    <X className="w-4 h-4 text-[var(--ink-primary)]" />
+                  </button>
                 </div>
-            </article>
 
-            {/* Modal Overlay */}
-            <AnimatePresence>
-                {isOpen && (
-                    <>
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="fixed inset-0 backdrop-blur-sm bg-black/40 dark:bg-black/60 z-50"
-                            onClick={() => setIsOpen(false)}
-                        />
+                {/* Modal Body */}
+                <div className="px-5 sm:px-6 py-5 overflow-y-auto flex-1">
+                  <FormattedProse text={faq.answer} />
+                </div>
 
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.97, y: 12 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.97, y: 12 }}
-                            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                            className="fixed inset-3 sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:max-w-2xl sm:w-full z-50 overflow-hidden rounded-xl"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <div className="bg-[var(--surface)] rounded-xl border border-[var(--border-hairline)] max-h-full sm:max-h-[85vh] overflow-y-auto">
-                                <div className="sticky top-0 bg-[var(--surface)] border-b border-[var(--border-hairline)] px-5 sm:px-6 py-4 flex items-start justify-between gap-4">
-                                    <h3 className="text-base sm:text-lg font-medium text-[var(--ink-primary)] leading-snug">
-                                        {faq.question}
-                                    </h3>
-                                    <button
-                                        onClick={() => setIsOpen(false)}
-                                        className="shrink-0 p-1.5 rounded-lg hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
-                                        aria-label="Close"
-                                    >
-                                        <X className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--ink-muted)]" />
-                                    </button>
-                                </div>
+                {/* Modal Footer */}
+                <div className="px-5 sm:px-6 py-3.5 border-t border-[var(--border-hairline)] bg-[var(--surface-subtle)]/50 flex items-center justify-between gap-3 shrink-0">
+                  <Link
+                    href={`/blogs/${faq.id}`}
+                    onClick={() => setIsOpen(false)}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-[var(--ink-primary)] hover:underline underline-offset-4"
+                  >
+                    <span>Open full note</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <button
+                    onClick={() => setIsOpen(false)}
+                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[var(--ink-primary)] text-[var(--background)] hover:opacity-85 transition-opacity cursor-pointer"
+                  >
+                    Done
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )
+    : null
 
-                                <div className="px-5 sm:px-6 py-5 sm:py-6">
-                                    <div className="max-w-[65ch]">
-                                        {faq.answer.split('\n\n').map((paragraph, index) => (
-                                            <p
-                                                key={index}
-                                                className="text-[var(--ink-secondary)] text-[15px] sm:text-base leading-relaxed mb-4 last:mb-0 whitespace-pre-line"
-                                            >
-                                                {paragraph}
-                                            </p>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </>
-                )}
-            </AnimatePresence>
-        </>
-    )
+  return (
+    <>
+      <article
+        role="button"
+        tabIndex={0}
+        onClick={() => setIsOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            setIsOpen(true)
+          }
+        }}
+        className="group/item cursor-pointer touch-manipulation rounded-xl border border-[var(--border-hairline)] bg-[var(--surface)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]/35 p-4 sm:p-5 transition-colors"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div className="space-y-1.5 min-w-0">
+            <h3 className="text-[15px] sm:text-base leading-snug text-[var(--ink-primary)] font-medium">
+              {faq.question}
+            </h3>
+            {preview && (
+              <p className="text-xs sm:text-[13px] text-[var(--ink-muted)] leading-relaxed line-clamp-1">
+                {preview}
+              </p>
+            )}
+          </div>
+          <span className="w-7 h-7 rounded-full border border-[var(--border-hairline)] bg-[var(--surface-subtle)] group-hover/item:bg-[var(--ink-primary)] group-hover/item:border-[var(--ink-primary)] group-hover/item:text-[var(--background)] text-[var(--ink-muted)] flex items-center justify-center shrink-0 transition-colors">
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </span>
+        </div>
+      </article>
+
+      {modal}
+    </>
+  )
 }

@@ -31,14 +31,14 @@ export const Reveal = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.05 }
+      { threshold: 0.02 }
     );
 
     if (ref.current) {
       observer.observe(ref.current);
     }
 
-    const fallbackTimer = setTimeout(() => setIsVisible(true), (delay + 0.6) * 1000);
+    const fallbackTimer = setTimeout(() => setIsVisible(true), (delay + 0.45) * 1000);
 
     return () => {
       observer.disconnect();
@@ -50,8 +50,8 @@ export const Reveal = ({
   return (
     <div 
       ref={ref}
-      className={`${className} transition-all duration-500 ease-out ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+      className={`${className} transition-opacity duration-350 ease-out ${
+        isVisible ? 'opacity-100' : 'opacity-0'
       }`}
     >
       {children}

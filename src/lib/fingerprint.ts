@@ -1,54 +1,91 @@
-export function generateBrowserFingerprint(): string {
-  if (typeof window === 'undefined') {
-    return ''
-  }
+const VISITOR_ID_KEY = 'visitor_id'
+const VISITED_KEY = 'visited'
 
-  const canvas = document.createElement('canvas')
-  const ctx = canvas.getContext('2d')
-  if (ctx) {
-    ctx.textBaseline = 'top'
-    ctx.font = '14px Arial'
-    ctx.fillText('Browser fingerprint', 2, 2)
+function safeGetItem(key: string): string | null {
+  try {
+    if (typeof window === 'undefined') return null
+    return window.localStorage.getItem(key)
+  } catch {
+    return null
   }
-  
-  const deviceMemory = 'deviceMemory' in navigator 
-    ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory || 0
-    : 0
-
-  const fingerprint = [
-    navigator.userAgent,
-    navigator.language,
-    screen.width + 'x' + screen.height,
-    new Date().getTimezoneOffset(),
-    canvas.toDataURL(),
-    navigator.hardwareConcurrency || 0,
-    deviceMemory,
-    navigator.platform,
-  ].join('|')
-
-  let hash = 0
-  for (let i = 0; i < fingerprint.length; i++) {
-    const char = fingerprint.charCodeAt(i)
-    hash = ((hash << 5) - hash) + char
-    hash = hash & hash
-  }
-  
-  return Math.abs(hash).toString(36)
 }
 
-export function getOrCreateVisitorId(): string {
+function safeSetItem(key: string, value: string): void {
+  try {
+    if (typeof window === 'undefined') return
+    window.localStorage.setItem(key, value)
+  } catch {
+    // Ignore storage errors in private browsing or restricted contexts
+  }
+}
+
+function djb2Hash(str: string): string {
+  let hash = 5381
+
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash * 33) ^ str.charCodeAt(i)
+  }
+
+  return (hash >>> 0).toString(16).padStart(8, '0')
+}
+
+export function generateFingerprint(): string {
   if (typeof window === 'undefined') {
     return ''
   }
 
-  const STORAGE_KEY = 'portfolio_visitor_id'
-  let visitorId = localStorage.getItem(STORAGE_KEY)
-  
-  if (!visitorId) {
-    visitorId = generateBrowserFingerprint()
-    localStorage.setItem(STORAGE_KEY, visitorId)
+  let canvasHash = ''
+  try {
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+      ctx.textBaseline = 'top'
+      ctx.font = '14px Arial'
+      ctx.fillText('Browser fingerprint', 2, 2)
+      canvasHash = canvas.toDataURL()
+    }
+  } catch {
+    canvasHash = ''
   }
-  
+
+  const deviceMemory =
+    'deviceMemory' in navigator
+      ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory || 0
+      : 0
+
+  const rawSignals = [
+    navigator.userAgent || '',
+    navigator.language || '',
+    `${screen.width}x${screen.height}`,
+    new Date().getTimezoneOffset(),
+    navigator.hardwareConcurrency || 0,
+    deviceMemory,
+    canvasHash,
+  ].join('|')
+
+  return djb2Hash(rawSignals)
+}
+
+export function createFingerprint(): string {
+  const visitorId = generateFingerprint()
+  if (visitorId) {
+    safeSetItem(VISITOR_ID_KEY, visitorId)
+  }
   return visitorId
 }
 
+export function getFingerprint(): string {
+  const existing = safeGetItem(VISITOR_ID_KEY)
+  if (existing) {
+    return existing
+  }
+  return createFingerprint()
+}
+
+export function hasVisited(): boolean {
+  return safeGetItem(VISITED_KEY) === 'true'
+}
+
+export function markVisited(): void {
+  safeSetItem(VISITED_KEY, 'true')
+}

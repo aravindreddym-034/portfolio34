@@ -2,7 +2,6 @@
 
 import { ProjectCard } from '@/components/ProjectCard'
 import OnekoCat from '@/components/OnekoCat'
-import FadeIn from '@/components/FadeIn'
 import DiagonalPattern from '@/components/DiagonalPattern'
 import PageNavigation from '@/components/Navigation'
 import { Project } from '@/types/project'
@@ -19,21 +18,17 @@ export default function ProjectDetailClient({ project, allProjects }: ProjectDet
       <div className="relative mx-auto max-w-4xl min-h-screen">
         <DiagonalPattern side="left" topOffset="0" />
         <DiagonalPattern side="right" topOffset="0" />
-        
+
         <div className="mx-auto sm:w-[calc(100%-120px)] w-full max-w-4xl sm:px-0">
           <div className="text-base">
-            <FadeIn delay={0.05} duration={0.35}>
-              <div className="sm:px-8 px-4 pt-6 sm:pt-8 pb-2">
-                <div className="mb-6">
-                  <PageNavigation />
-                </div>
+            <div className="sm:px-8 px-4 pt-6 sm:pt-8 pb-2">
+              <div className="mb-6">
+                <PageNavigation />
               </div>
-            </FadeIn>
-            <FadeIn delay={0.08} duration={0.35}>
-              <div className="sm:px-8 px-4 py-2">
-                <ProjectCard project={project} isDetailed allProjects={allProjects} />
-              </div>
-            </FadeIn>
+            </div>
+            <div className="sm:px-8 px-4 py-2">
+              <ProjectCard project={project} isDetailed allProjects={allProjects} />
+            </div>
             <div className="pb-16 sm:pb-20" />
           </div>
         </div>

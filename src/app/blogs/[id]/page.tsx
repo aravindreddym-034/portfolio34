@@ -1,4 +1,4 @@
-import { getBlogById } from '@/data/blogs'
+import { blogs, getBlogById } from '@/data/blogs'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import BlogPostClient from '@/components/BlogPostClient'
@@ -41,5 +41,5 @@ export default async function BlogPostPage({ params }: Props) {
     notFound()
   }
 
-  return <BlogPostClient blog={blog} />
+  return <BlogPostClient blog={blog} allBlogs={blogs} />
 }
