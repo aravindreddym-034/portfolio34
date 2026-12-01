@@ -17,7 +17,6 @@ import { faqs } from '@/data/blogs'
 import { FAQCard } from './FAQCard'
 import GitHubActivity from './GitHubActivity'
 import AboutMe from './AboutMe'
-import SpotifyPlayer from './SpotifyPlayer'
 import { SectionHeading } from './SectionHeading'
 import { PROFILE } from '@/data/profile'
 
@@ -56,15 +55,13 @@ export default function NewHeroSection() {
 
             <SectionBorder className="mt-5" />
 
-            {/* Intro & Spotify Section */}
+            {/* Intro Section */}
             <Reveal delay={0.05}>
               <ContentSection className="py-7 sm:py-8">
-                <ContentParagraph className="mb-5">
+                <ContentParagraph>
                   <span className="font-medium text-[var(--ink-primary)]">{PROFILE.introLead}</span>{" "}
                   {PROFILE.introBody}
                 </ContentParagraph>
-
-                <SpotifyPlayer />
               </ContentSection>
             </Reveal>
 

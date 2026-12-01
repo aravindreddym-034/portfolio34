@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SectionHeading } from './SectionHeading'
 
 interface ContributionDay {
@@ -23,6 +23,7 @@ export default function GitHubActivity({ username = 'aravindreddym-034' }: GitHu
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
     const [hoveredDay, setHoveredDay] = useState<{ count: number; date: string; x: number; y: number } | null>(null)
+    const containerRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
         const fetchContributions = async () => {
@@ -203,6 +204,7 @@ export default function GitHubActivity({ username = 'aravindreddym-034' }: GitHu
             />
 
             <div
+                ref={containerRef}
                 className="relative bg-[var(--surface)] rounded-xl border border-[var(--border-hairline)] p-4 sm:p-5"
                 role="img"
                 aria-label={`GitHub contribution graph showing ${totalContributions} contributions in the last year`}
@@ -210,7 +212,7 @@ export default function GitHubActivity({ username = 'aravindreddym-034' }: GitHu
             >
                 {hoveredDay && (
                     <div
-                        className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md bg-[var(--ink-primary)] text-[var(--background)] px-2.5 py-1 text-xs font-medium tabular-nums"
+                        className="pointer-events-none absolute z-50 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md bg-[var(--ink-primary)] text-[var(--background)] px-2.5 py-1 text-xs font-medium tabular-nums"
                         style={{ left: hoveredDay.x, top: hoveredDay.y - 8 }}
                     >
                         {hoveredDay.count} {hoveredDay.count === 1 ? 'contribution' : 'contributions'} on{' '}
@@ -248,13 +250,16 @@ export default function GitHubActivity({ username = 'aravindreddym-034' }: GitHu
                         <div key={weekIndex} className="flex flex-col gap-[2px]">
                             {week.contributionDays.map((day, dayIndex) => {
                                 const showTooltip = (el: HTMLElement) => {
-                                    if (!day.date) return
+                                    if (!day.date || !containerRef.current) return
+                                    const containerRect = containerRef.current.getBoundingClientRect()
                                     const rect = el.getBoundingClientRect()
+                                    const rawX = rect.left - containerRect.left + rect.width / 2
+                                    const clampedX = Math.min(Math.max(rawX, 110), Math.max(110, containerRect.width - 110))
                                     setHoveredDay({
                                         count: day.count,
                                         date: day.date,
-                                        x: rect.left + rect.width / 2,
-                                        y: rect.top,
+                                        x: clampedX,
+                                        y: rect.top - containerRect.top,
                                     })
                                 }
 

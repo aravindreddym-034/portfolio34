@@ -47,3 +47,8 @@ videos/*
 !videos/*.js
 !videos/*.ts
 public/_next-video
+
+# impeccable
+.impeccable/
+DESIGN.md
+PRODUCT.md
