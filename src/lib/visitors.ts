@@ -69,7 +69,7 @@ export async function recordVisitorAndGetCount(visitorId: string): Promise<Visit
   if (!config) return null
 
   try {
-    const insertRes = await fetch(`${config.url}/rest/v1/visitors`, {
+    const insertRes = await fetch(`${config.url}/rest/v1/visitors?on_conflict=visitor_id`, {
       method: 'POST',
       headers: {
         ...buildAuthHeaders(config.serviceRoleKey),
@@ -80,7 +80,7 @@ export async function recordVisitorAndGetCount(visitorId: string): Promise<Visit
       cache: 'no-store',
     })
 
-    if (!insertRes.ok) {
+    if (!insertRes.ok && insertRes.status !== 409) {
       console.error('Supabase visitor insert error:', insertRes.status, await insertRes.text())
       return null
     }
