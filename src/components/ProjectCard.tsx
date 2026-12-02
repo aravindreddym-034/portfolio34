@@ -4,9 +4,9 @@ import { Project } from '@/types/project'
 import { FaGithub } from "react-icons/fa6";
 import { FiArrowUpRight } from "react-icons/fi";
 import Link from "next/link";
-import Image from "next/image";
 import { ProjectNavigation } from './ProjectNavigation';
 import { FormattedProse } from './FormattedProse';
+import { ProjectMetricsStrip } from './ProjectMetricsStrip';
 
 interface ProjectCardProps {
   project: Project;
@@ -100,23 +100,8 @@ export const ProjectCard = ({ project, isDetailed = false, allProjects = [] }: P
         </div>
       </header>
 
-      {/* Media Section */}
-      <div className="mb-6 sm:mb-8">
-        {project.image && (
-          <div className="w-full h-[240px] sm:h-[380px] relative rounded-xl overflow-hidden bg-[var(--surface-subtle)] border border-[var(--border-hairline)]">
-            <Image
-              src={project.image}
-              alt={project.title}
-              width={1200}
-              height={900}
-              className="w-full h-full object-cover"
-              sizes="(max-width: 640px) 100vw, (max-width: 768px) 80vw, (max-width: 1200px) 70vw, 60vw"
-              quality={95}
-              priority
-            />
-          </div>
-        )}
-      </div>
+      {/* Key Metrics */}
+      <ProjectMetricsStrip metrics={project.metrics} className="mb-6 sm:mb-8" />
 
       {/* Content Section */}
       <div className="mb-8">

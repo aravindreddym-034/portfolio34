@@ -13,14 +13,22 @@ Key Highlights:
 • Power BI Executive Suite — Developed a 7-page interactive Power BI dashboard suite with dynamic KPI filtering and DAX metrics covering executive KPIs, sales, demographics, delivery operations, and geographic performance.
 • Actionable Business Insights — Linked on-time delivery performance to 4.2+ review scores and uncovered regional payment preferences, freight cost drivers, and top category revenue contributors.`,
     githubLink: "https://github.com/aravindreddym-034/Brazilian-Ecommerce-Analytics",
-    image: "/images/ecommerce_dashboard.jpg",
     isNew: true,
+    highlights: [
+      { label: "Scale", value: "~100K orders · 9 MySQL tables · 27 states" },
+      { label: "Output", value: "50+ SQL queries · 9 views · 7 Power BI pages" },
+    ],
+    metrics: [
+      { value: "~100K", label: "Orders" },
+      { value: "50+", label: "SQL Queries" },
+      { value: "7 Pages", label: "Power BI" },
+    ],
     tags: [
       "SQL",
       "MySQL",
       "Python",
-      "Pandas",
       "Power BI",
+      "Pandas",
       "DAX"
     ],
   },
@@ -36,7 +44,15 @@ Key Highlights:
 • Interactive Power BI Dashboards — Built six interactive Power BI dashboard pages with custom time-intelligence DAX measures and Power Query ETL transformations.
 • Cohort Retention Analysis — Conducted cohort retention analysis across 13 acquisition cohorts and 19K+ orders spanning 37 countries, delivering KPI-driven insights on churn, sales, and customer lifetime behavior.`,
     githubLink: "https://github.com/aravindreddym-034/Retail_RFM_Analysis",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBkYXNoYm9hcmQlMjBkYXJrJTIwbW9kZXxlbnwwfHx8fDE3ODI4ODI0NTd8MA&ixlib=rb-4.1.0&q=85",
+    highlights: [
+      { label: "Scale", value: "407K+ cleaned rows (from 525K+) · 4K+ customers" },
+      { label: "Output", value: "SQL NTILE RFM · 13 cohorts · 6 Power BI pages" },
+    ],
+    metrics: [
+      { value: "407K+", label: "Clean Rows" },
+      { value: "4K+", label: "Customers" },
+      { value: "6 Pages", label: "Power BI" },
+    ],
     tags: [
       "Python",
       "MySQL",
